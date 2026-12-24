@@ -64,6 +64,19 @@ To verify the checked-in videos, run `python tools/studio/verify_release.py`. To
 
 After copying the verified files to `docs/video/`, use `npm run test:films` with Playwright and a Chromium build with H.264 support. It launches the guide's own loopback server, checks byte ranges, seeks through the steps in both directions and returns to the matching 3D view. Pass `-- cart` to test the complete cart film alone. Use `-- --index-only` to check the step boundaries without loading any video files.
 
+## Render the README opening
+
+`opening.py` renders `docs/video/hello.mp4`, the wave, the exploded view, the reassembly and a closing turn around the finished robot. It is silent and carries its text on the panel, so it needs neither the speech model nor `narrate.py`.
+
+```sh
+node tools/studio/script.mjs
+python tools/studio/opening.py --plan
+python tools/studio/opening.py --out build/review/hello.mp4
+python tools/studio/opening.py --check --out docs/video/hello.mp4
+```
+
+The render checks the picture format and decodes every frame before it writes the file. Use `--check` on the copy you publish.
+
 The opening wave is a visual greeting. It uses the same joint hierarchy as the later assembly tests and returns all joints to neutral before the exploded view. Never send these illustrative poses to a physical robot.
 
 ## Inspection views and print figures

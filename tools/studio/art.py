@@ -185,6 +185,25 @@ def intro(step, film, total, poster=False):
     return p.finish().convert("RGB")
 
 
+def closing():
+    """End card beside the finished robot. The title keeps the place it has at the start."""
+    p = Paper(PANEL, HEIGHT)
+    logo(p, EDGE, 67, 69)
+    p.text(EDGE + 94, 92, "UNOFFICIAL ASSEMBLY GUIDE", mono(30), TEXT)
+    p.text(EDGE+94, 144, "By Lennart Rudolph · @lennrt · Apache 2.0", font(27, 480), MUTED)
+    p.box(EDGE, 213, SPACE, 2, RULE)
+    p.text(EDGE, 323, "TWO-WHEEL SERVO KIT", mono(33), ORANGE)
+    p.text(EDGE-6, 416, "XLeRobot", display(150))
+    p.text(EDGE, 573, "0.4.0", display(104), MUTED)
+    body = font(45, 500)
+    y = p.paragraph(EDGE, 794, wrap("Build it step by step in 3D, or print the illustrated manual.", body, SPACE),
+                    body, TEXT, 60)
+    p.box(EDGE, y+24, 70, 5, ORANGE)
+    p.text(EDGE, y+75, "github.com/lennrt/", font(36), MUTED)
+    p.text(EDGE, y+124, "xlerobot-assembly-guide", font(36, 600), TEXT)
+    return p.finish().convert("RGB")
+
+
 @lru_cache(maxsize=1024)
 def typeset(title, copy, warning, tip, hardware):
     """Balance heading lines, preserving a generous minimum for the body."""
@@ -212,6 +231,8 @@ def typeset(title, copy, warning, tip, hardware):
 def panel(st, film, total=0, poster=False):
     if st["id"] == "o.intro":
         return intro(st, film, total, poster)
+    if st["id"] == "o.close":
+        return closing()
     p = Paper(PANEL, HEIGHT)
     masthead(p)
     head, lines, note, warning, big, body, small, hl, bl, sl, block = typeset(
